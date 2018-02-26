@@ -1,0 +1,1 @@
+1. getImageData和putImageData如何使用
