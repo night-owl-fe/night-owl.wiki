@@ -1,2 +1,11 @@
 ### Koa中间件的实现原理
 
+在使用Koa的use时，会将函数添加到数组middleware中，当执行listen时，在http.createServer的回调函数中将接受http的Request请求，
+
+对http的req和res经过中间件进行处理，中间件的接受两个参数，第一个是上下文ctx，第二个是next函数，中间件的执行顺序是通过next函数进行处
+
+理的，从koa2开始，一般建议中间件是async函数，目的是方便控制执行顺序，在一个中间件中执行next函数是为了调用下一个中间件，如果没有调用
+
+next，后续的中间就不会执行。中间件函数并不是一定是async函数，如果不执行next函数，且不执行异步操作，可以是普通函数，也可以在普通函数中
+
+return Promise，这是因为对中间函数进行compose时，就是借助Promise来完成的。
