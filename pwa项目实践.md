@@ -10,6 +10,7 @@
 9. 已经添加到主屏幕的文字和图标怎么更新
 10. 什么是App Shell
 11. 如何使用Notification
+12. serviceWorker.register注册的service-worker路径，可以和主域名不相同吗
 ### 解答
 
 > 为什么runtimecache有的成功有的失败
@@ -124,6 +125,10 @@ manifest有哪些内容呢？
   registration.showNotification(title, options)
 })`
 方式获取
+
+> serviceWorker.register注册的service-worker路径，可以和主域名不相同吗
+
+从测试结果来看，还不行，需要和主域名在一起
 
 ### 参考
 [lavas](https://lavas.baidu.com/pwa/engage-retain-users/add-to-home-screen/improved-webapp-experience#%E8%AE%BE%E7%BD%AE%E6%98%BE%E7%A4%BA%E7%B1%BB%E5%9E%8B)
