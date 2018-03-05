@@ -12,6 +12,7 @@
 11. 如何使用Notification
 12. serviceWorker.register注册的service-worker路径，可以和主域名不相同吗
 13. 如何动态设置manifest.json的start_url值
+14. 项目初次启动比较慢，怎么办
 ### 解答
 
 > 为什么runtimecache有的成功有的失败
@@ -140,6 +141,11 @@ router.get('/manifest.json', function (ctx) {
   }
 })
 ```
+
+> 项目初次启动比较慢，怎么办
+
+页面如果是单页面应用，没有使用服务端渲染，在第一次加载资源时，页面会长时间处于空白阶段，可以引入Skeleton，避免页面空白，按需加载资源，注册service worker在window.onload中
+
 ### 参考
 [lavas](https://lavas.baidu.com/pwa/engage-retain-users/add-to-home-screen/improved-webapp-experience#%E8%AE%BE%E7%BD%AE%E6%98%BE%E7%A4%BA%E7%B1%BB%E5%9E%8B)
 
