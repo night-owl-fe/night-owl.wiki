@@ -1,0 +1,12 @@
+1. 在constructor中为什么不能调用setState
+
+不符合React的设计原则，setState是用来更新组件的，前提是组件已经挂载了，显然在执行constructor时还没有挂载组件，所以React在constructor内部执行setState会提示错误
+
+2. 在哪个阶段请求数据比较好
+
+在constructor直接调用setState会报错，如果是异步的调用就没有问题，从constructor请求数据的好处是可以尽早拿到数据，但是React规范中在constructor一般只是初始化数据和绑定事件上下文，不建议再做其他。在componentWillMount中也可以请求数据，但是从React16以后，componentWillMount可能会调用多次，一般建议在componentDidMount中请求数据，因为这时组件已经稳定，请求数据时一般会有一些loading状态，这时可以修改了。
+
+3. componentWillMount什么情况下会调用多次
+
+* 服务器端渲染（同构）有关系，如果在componentWillMount里面获取数据，fetch data会执行两次，一次在服务器端一次在客户端
+* React 下一代调和算法 Fiber 会通过开始或停止渲染的方式优化应用性能，其会影响到 componentWillMount 的触发次数
