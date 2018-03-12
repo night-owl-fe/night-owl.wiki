@@ -10,3 +10,8 @@
 
 * 服务器端渲染（同构）有关系，如果在componentWillMount里面获取数据，fetch data会执行两次，一次在服务器端一次在客户端
 * React 下一代调和算法 Fiber 会通过开始或停止渲染的方式优化应用性能，其会影响到 componentWillMount 的触发次数
+
+4. 函数式组件如何优化
+
+在React中，函数式组件是没法进行优化的，每次父组件更新，函数式组件就执行一次，即使数据没有更细。在Nerv.js（类似React的框架）中，在props中onShouldComponentUpdate中可以判断，这也是一种思路
+
