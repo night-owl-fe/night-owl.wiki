@@ -15,3 +15,8 @@
 
 在React中，函数式组件是没法进行优化的，每次父组件更新，函数式组件就执行一次，即使数据没有更细。在Nerv.js（类似React的框架）中，在props中onShouldComponentUpdate中可以判断，这也是一种思路
 
+5. React的setState在setTimeout中是同步执行的，这个有什么实际应用场景吗，或者说React什么时候需要setState同步执行
+
+
+
+
